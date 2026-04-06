@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+import navData from '../nav.json';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | Southern Auto Insider</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={Astro.url.href} />
+  <meta name="author" content="David Brewer" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style is:global>h1,h2,h3,h4,h5,h6{font-family:'Merriweather',Georgia,serif!important;}</style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="/" class="site-logo">Southern Auto Insider</a>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><p class="footer-heading">Southern Auto Insider</p><p class="footer-text">Used car pricing, market analysis, and buying intelligence for the southern United States.</p></div>
+        <div><p class="footer-heading">About</p><p class="footer-text">Independent auto market analysis by a former industry analyst. No dealer affiliations, no sponsors.</p></div>
+        <div><p class="footer-heading">Contact</p><p class="footer-text">david@southernautoinsider.com</p></div>
+      </div>
+      <div class="footer-bottom">&copy; {new Date().getFullYear()} Southern Auto Insider. All rights reserved.</div>
+    </div>
+  </footer>
+  <script is:inline>
+    document.getElementById('nav-links').innerHTML = navData.map(function(p){return '<a href="'+p.path+'">'+p.name+'</a>';}).join('');
+  </script>
+</body>
+</html>
